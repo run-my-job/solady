@@ -1,16 +1,17 @@
 name: ci-invariant-intense
 
 on:
-  workflow_dispatch:
+  workflow_dispatch: null
 
 jobs:
   tests:
     name: Forge Testing invariant intense
-    runs-on: ubuntu-latest
-    
+    runs-on: puzl-ubuntu-latest
+
     strategy:
       matrix:
-        profile: [invariant-intense-0,invariant-intense-1,invariant-intense-2,invariant-intense-3]
+        profile: [invariant-intense-0, invariant-intense-1, invariant-intense-2, 
+              invariant-intense-3]
 
     steps:
       - uses: actions/checkout@v4

@@ -1,22 +1,13 @@
 name: ci
-'on':
-  pull_request:
-    branches: [main]
-    paths:
-      - '**.sol'
-      - '**.yml'
-  push:
-    branches: [main]
-    paths:
-      - '**.sol'
-      - '**.yml'
+'on': push
 jobs:
   tests-stable:
     name: Forge Testing
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     strategy:
       matrix:
-        profile: [post-cancun,post-cancun-via-ir,solc-past-versions-0,solc-past-versions-1,via-ir,min-solc,min-solc-via-ir,intense]
+        profile: [post-cancun, post-cancun-via-ir, solc-past-versions-0, 
+              solc-past-versions-1, via-ir, min-solc, min-solc-via-ir, intense]
     steps:
       - uses: actions/checkout@v4
       - name: Install Foundry Stable
@@ -36,14 +27,22 @@ jobs:
             FOUNDRY_PROFILE=zksync forge test --use 0.8.30 --via-ir
           ) ||
           ( [ "${{ matrix.profile }}" = "solc-past-versions-0" ] &&
-            FOUNDRY_PROFILE=pre_global_structs forge test --use 0.8.5 --fuzz-runs 16 &&
-            FOUNDRY_PROFILE=pre_global_structs forge test --use 0.8.6 --fuzz-runs 16 &&
-            FOUNDRY_PROFILE=pre_global_structs forge test --use 0.8.7 --fuzz-runs 16 &&
-            FOUNDRY_PROFILE=pre_global_structs forge test --use 0.8.8 --fuzz-runs 16 &&
-            FOUNDRY_PROFILE=pre_global_structs forge test --use 0.8.9 --fuzz-runs 16 &&
-            FOUNDRY_PROFILE=pre_global_structs forge test --use 0.8.10 --fuzz-runs 16 &&
-            FOUNDRY_PROFILE=pre_global_structs forge test --use 0.8.11 --fuzz-runs 16 &&
-            FOUNDRY_PROFILE=pre_global_structs forge test --use 0.8.12 --fuzz-runs 16
+            FOUNDRY_PROFILE=pre_global_structs forge test --use 0.8.5 --fuzz-runs
+          16 &&
+            FOUNDRY_PROFILE=pre_global_structs forge test --use 0.8.6 --fuzz-runs
+          16 &&
+            FOUNDRY_PROFILE=pre_global_structs forge test --use 0.8.7 --fuzz-runs
+          16 &&
+            FOUNDRY_PROFILE=pre_global_structs forge test --use 0.8.8 --fuzz-runs
+          16 &&
+            FOUNDRY_PROFILE=pre_global_structs forge test --use 0.8.9 --fuzz-runs
+          16 &&
+            FOUNDRY_PROFILE=pre_global_structs forge test --use 0.8.10 --fuzz-runs
+          16 &&
+            FOUNDRY_PROFILE=pre_global_structs forge test --use 0.8.11 --fuzz-runs
+          16 &&
+            FOUNDRY_PROFILE=pre_global_structs forge test --use 0.8.12 --fuzz-runs
+          16
           ) ||
           ( [ "${{ matrix.profile }}" = "solc-past-versions-1" ] &&
             forge test --use 0.8.13 --fuzz-runs 16 &&
@@ -80,10 +79,10 @@ jobs:
 
   tests-nightly:
     name: Forge Ithaca Testing
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     strategy:
       matrix:
-        profile: [post-cancun,post-cancun-via-ir]
+        profile: [post-cancun, post-cancun-via-ir]
     steps:
       - uses: actions/checkout@v4
       - name: Install Foundry Nightly
@@ -101,7 +100,7 @@ jobs:
           fi
 
   codespell:
-    runs-on: ${{ matrix.os }}
+    runs-on: puzl-ubuntu-latest
     strategy:
       matrix:
         os:
@@ -119,7 +118,7 @@ jobs:
   gas-diff:
     if: github.event_name == 'pull_request'
     permissions: write-all
-    runs-on: ${{ matrix.os }}
+    runs-on: puzl-ubuntu-latest
     strategy:
       matrix:
         os:
@@ -143,7 +142,7 @@ jobs:
           message: ${{ steps.gas_diff.outputs.markdown }}
 
   prep-checker:
-    runs-on: ${{ matrix.os }}
+    runs-on: puzl-ubuntu-latest
     strategy:
       matrix:
         os:
@@ -164,7 +163,7 @@ jobs:
           )
 
       - name: Check for file changes
-        run: |
+        run: |-
           if [[ $(git status --porcelain) ]]; then
             echo "Please run 'node prep/all.js' and commit the changes."
             exit 1

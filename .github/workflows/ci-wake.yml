@@ -1,12 +1,12 @@
 name: ci - Wake
 
 on:
-  workflow_dispatch:
+  workflow_dispatch: null
 
 jobs:
   tests:
     name: Wake Testing
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
 
     strategy:
       matrix:
